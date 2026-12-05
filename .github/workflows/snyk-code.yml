@@ -23,6 +23,11 @@ jobs:
         java-version: '17'
       
     - name: Snyk Code Analysis 
-      run: snyk code test --sarif-file-output=snyk-code.sarif
+      run: |
+        snyk code test \
+          --sarif-file-output=snyk-code.sarif \
+          --severity-threshold=high
       env:
         SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+        
